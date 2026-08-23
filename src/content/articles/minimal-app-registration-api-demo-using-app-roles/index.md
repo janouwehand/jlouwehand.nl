@@ -1,7 +1,7 @@
 ---
 
 title: "Microsoft Entra App Registrations: Client Credentials, App Roles, and Workload Identity Federation"
-summary: "Build a minimal Microsoft Entra client-credentials setup using separate app registrations for a client and an API. See how app roles, application permissions, /.default, access token claims, and later workload identity federation fit together."
+summary: "Build a minimal Microsoft Entra client-credentials setup using separate app registrations for a client and an API. See how app roles, application permissions, /.default, access token claims, and workload identity federation fit together."
 publishedAt: 2026-08-07
 -----------------------
 
