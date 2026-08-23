@@ -14,8 +14,8 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@astrojs/check": "0.9.8",
-    "astro": "6.1.9",
+    "@astrojs/check": "^0.9.10",
+    "astro": "^7.2.4",
     "tailwindcss": "3.4.19",
     "typescript": "5.9.3"
   },
