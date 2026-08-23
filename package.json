@@ -1,0 +1,25 @@
+{
+  "name": "softable-slim-website",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@astrojs/check": "0.9.8",
+    "astro": "6.1.9",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "mermaid": "^11.16.1"
+  }
+}

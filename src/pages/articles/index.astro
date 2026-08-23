@@ -1,0 +1,34 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getArticles } from "@/lib/articles";
+
+const articles = await getArticles();
+---
+
+<BaseLayout
+  pageTitle="Articles — Jan Ouwehand"
+  description="Articles on software architecture, SaaS, security, integration and system design."
+  canonicalPath="/articles/"
+  headerVariant="articles"
+>
+  <div class="reading-column">
+    <h1 class="mb-10 text-4xl font-semibold text-zinc-950">Articles</h1>
+    {articles.length === 0 ? (
+      <p>No articles published yet.</p>
+    ) : (
+      <div class="space-y-10">
+        {articles.map((article) => (
+          <article>
+            <p class="mb-2 text-sm text-zinc-500">
+              {article.overview.data.publishedAt.toLocaleDateString("en-GB")}
+            </p>
+            <h2 class="text-block-title">
+              <a href={article.href}>{article.overview.data.title}</a>
+            </h2>
+            <p>{article.overview.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</BaseLayout>

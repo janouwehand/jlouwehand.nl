@@ -1,0 +1,59 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import MermaidRenderer from "@/components/MermaidRenderer.astro";
+import { getArticles, type Article, type ArticleStep } from "@/lib/articles";
+
+export async function getStaticPaths() {
+  return (await getArticles()).flatMap((article) =>
+    article.steps.map((step) => ({
+      params: { article: article.slug, step: step.slug },
+      props: { article, step },
+    })),
+  );
+}
+
+interface Props {
+  article: Article;
+  step: ArticleStep;
+}
+
+const { article, step } = Astro.props;
+const currentIndex = article.steps.findIndex((candidate) => candidate.slug === step.slug);
+const previous = article.steps[currentIndex - 1];
+const next = article.steps[currentIndex + 1];
+const { Content } = await render(step.entry);
+---
+
+<BaseLayout
+  pageTitle={`${step.entry.data.title} — ${article.overview.data.title}`}
+  description={article.overview.data.summary}
+  canonicalPath={step.href}
+  headerVariant="articles"
+>
+  <article>
+    <header class="mb-10">
+      <p class="mb-3 text-sm text-zinc-500">
+        <a href={article.href}>{article.overview.data.title}</a>
+        <span class="mx-2">/</span>
+        Step {currentIndex + 1} of {article.steps.length}
+      </p>
+      <h1 class="text-4xl font-semibold leading-tight text-zinc-950">
+        {step.entry.data.title}
+      </h1>
+    </header>
+
+    <div class="article-prose"><Content /></div>
+    <MermaidRenderer />
+
+    <nav class="step-navigation" aria-label="Article steps">
+      <div>
+        {previous && <a href={previous.href}>← {previous.entry.data.title}</a>}
+      </div>
+      <a href={article.href}>Article overview</a>
+      <div class="text-right">
+        {next && <a href={next.href}>{next.entry.data.title} →</a>}
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

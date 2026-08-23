@@ -1,0 +1,17 @@
+{
+  "name": "Jan Ouwehand - Software Architect",
+  "short_name": "Jan Ouwehand",
+  "description": "Senior .NET Developer and hands-on Software Architect in Almere, Netherlands.",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#fafaf9",
+  "theme_color": "#fafaf9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

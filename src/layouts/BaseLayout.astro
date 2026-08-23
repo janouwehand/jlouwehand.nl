@@ -1,0 +1,143 @@
+---
+import "../styles/global.css";
+
+const name = "Jan Ouwehand";
+const title = "Hands-on Software Architect / Senior .NET Developer";
+const location = "Almere, Netherlands";
+const siteUrl = "https://jlouwehand.nl";
+const githubUrl = "https://github.com/janouwehand";
+const linkedInUrl = "https://nl.linkedin.com/in/jlouwehand";
+const email = "jan@softable.nl";
+const defaultPageTitle = `${name} - Software Architect & Senior .NET Developer in Almere`;
+const defaultDescription =
+  "Senior .NET Developer and hands-on Software Architect in Almere, Netherlands. SaaS architecture, security by design, system integration and software modernisation.";
+interface Props {
+  pageTitle?: string;
+  description?: string;
+  canonicalPath?: string;
+  headerVariant?: "profile" | "articles";
+}
+
+const {
+  pageTitle = defaultPageTitle,
+  description = defaultDescription,
+  canonicalPath = "/",
+  headerVariant = "profile",
+} = Astro.props;
+const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
+const ogImageUrl = `${siteUrl}/og-image.png`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name,
+    url: canonicalUrl,
+    email,
+    jobTitle: [
+      "Software Architect",
+      "Senior .NET Developer",
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Almere",
+      addressCountry: "NL",
+    },
+    knowsAbout: [
+      ".NET",
+      "C#",
+      "SaaS architecture",
+      "Software architecture",
+      "Security by design",
+      "System integration",
+      "Multi-tenant platforms",
+      "Privacy by design",
+      "Threat modeling",
+    ],
+    sameAs: [
+      githubUrl,
+      linkedInUrl,
+    ],
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={name} />
+    <meta name="theme-color" content="#fafaf9" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Jan Ouwehand" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={`${name}, ${title}`} />
+    <meta property="profile:first_name" content="Jan" />
+    <meta property="profile:last_name" content="Ouwehand" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <!-- Brevo Conversations {literal} -->
+    <script is:inline>
+      (function(d, w, c) {
+        w.BrevoConversationsID = '67536cdb1ae6ec24dc0e5f89';
+        w[c] = w[c] || function() {
+          (w[c].q = w[c].q || []).push(arguments);
+        };
+        var s = d.createElement('script');
+        s.async = true;
+        s.src = 'https://conversations-widget.brevo.com/brevo-conversations.js';
+        if (d.head) d.head.appendChild(s);
+      })(document, window, 'BrevoConversations');
+    </script>
+    <!-- /Brevo Conversations {/literal} -->
+  </head>
+  <body>
+    <main class="page-shell">
+      {headerVariant === "profile" ? (
+        <header class="reading-column mb-16">
+          <p class="mb-4 text-sm leading-none text-zinc-500">{location}</p>
+
+          <h1 class="max-w-2xl text-4xl font-semibold leading-tight tracking-normal text-zinc-950 sm:text-5xl">
+            {name}
+          </h1>
+
+          <p class="mt-4 text-xl leading-8 text-zinc-700">
+            {title}
+          </p>
+
+          <nav class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-600" aria-label="Primary">
+            <a href={githubUrl} target="_blank" rel="noreferrer">
+              github.com/janouwehand
+            </a>
+            <a href={linkedInUrl} target="_blank" rel="noreferrer">
+              linkedin.com/in/jlouwehand
+            </a>
+            <a href={`mailto:${email}`}>
+              {email}
+            </a>
+          </nav>
+        </header>
+      ) : (
+        <header class="mb-16 flex items-center justify-between border-b border-zinc-200 pb-5 text-sm text-zinc-600">
+          <a href="/"><span aria-hidden="true">← </span>Back</a>
+          <a href="/articles/">Articles</a>
+        </header>
+      )}
+
+      <slot />
+    </main>
+  </body>
+</html>

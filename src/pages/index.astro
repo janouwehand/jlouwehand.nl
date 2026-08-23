@@ -1,0 +1,180 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ArticleCarousel from "@/components/ArticleCarousel.astro";
+import { getArticles } from "@/lib/articles";
+
+const githubUrl = "https://github.com/janouwehand";
+const linkedInUrl = "https://nl.linkedin.com/in/jlouwehand";
+const privacyLinkUrl = "https://privacylink.eu";
+const email = "jan@softable.nl";
+const articles = (await getArticles()).slice(0, 5);
+---
+
+<BaseLayout>
+  <section>
+    <p class="lead">
+      I design, modernize and operate business-critical SaaS platforms and
+      data-intensive software systems in the .NET ecosystem. As a software
+      architect and senior .NET developer, my work combines hands-on engineering
+      with architecture, integration, security by design and the long-term
+      evolution of software products. My current work includes Privacylink, a
+      privacy-by-design service for controlled one-time sharing of confidential
+      information.
+    </p>
+  </section>
+
+  <ArticleCarousel articles={articles} />
+
+  <section class="section" aria-labelledby="what-title">
+    <h2 id="what-title" class="section-title">What I do</h2>
+    <p>
+      I help software products mature by connecting business goals, operational
+      risks and external requirements to practical technical direction. That
+      includes system boundaries, core components, deployment models, security
+      choices, database design, integration patterns and reliability work in
+      production systems.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="architecture-title">
+    <h2 id="architecture-title" class="section-title">Architecture perspective</h2>
+    <p class="text-lg leading-9 text-zinc-800">
+      I treat architecture as a response to business goals, risks and external
+      requirements. Good technical direction makes continuity, recoverability,
+      security boundaries, scalability, performance, explainability and
+      auditability explicit, while keeping the system feasible for the people
+      who have to build, change and operate it. I prefer architecture that can
+      be implemented, tested, explained and supported in production.
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <h2 id="work-title" class="section-title">Selected work</h2>
+
+    <div class="space-y-8">
+      <article>
+        <h3 class="text-block-title">SaaS platform architecture</h3>
+        <p>
+          Long-term architectural responsibility for a multi-tenant SaaS
+          platform serving 300+ tenant environments on approximately 24 VPS
+          hosts. Work included the transition from desktop and on-premise
+          deployments to hosted service delivery, CI/CD, internal tooling,
+          capacity planning and reliability improvements.
+        </p>
+      </article>
+
+      <article>
+        <h3 class="text-block-title">Government and regulated domains</h3>
+        <p>
+          Software for municipal real estate management and public-sector
+          integrations, including StUF 2.04/3.10, SOAP interfaces,
+          PKI-overheid, mTLS and tenant-aware routing across hosted
+          environments.
+        </p>
+      </article>
+
+      <article>
+        <h3 class="text-block-title">System integration</h3>
+        <p>
+          Integration-heavy systems across payment platforms, financial systems,
+          government registers and organizational boundaries. Work included PSP
+          abstractions, iDEAL integrations, secure message routing, data
+          processing algorithms and technical impact analysis.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="initiative-title">
+    <h2 id="initiative-title" class="section-title">Current initiative</h2>
+
+    <article>
+      <h3 class="text-block-title">
+        <a href={privacyLinkUrl} target="_blank" rel="noreferrer">
+          Privacylink
+        </a>
+      </h3>
+
+      <div class="space-y-5">
+        <p>
+          I am building Privacylink, a controlled sharing service for situations
+          where confidential information needs to be shared with someone whose
+          email address is known. The system encrypts message content in the
+          sender's browser, verifies mailbox access before release, and removes
+          the content after it has been opened.
+        </p>
+
+        <p>
+          The initiative started from a practical constraint: confidential
+          information often has to be shared with an organisation or contact
+          where only an email address is available. The design works within that
+          reality, while still allowing the link to be sent through a separate
+          channel when stronger separation is possible.
+        </p>
+
+        <p>
+          The architecture deliberately separates delivery, verification and
+          readable content. Privacylink stores encrypted payloads and incomplete
+          key material; the missing key part remains outside the server request
+          path in the shared link fragment. This keeps the service from being
+          able to read the confidential message content while still supporting
+          temporary access, single-use opening and read confirmation.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" aria-labelledby="research-title">
+    <h2 id="research-title" class="section-title">Research & thinking</h2>
+
+    <div class="space-y-5">
+      <p>
+        I hold an MSc in Computer Software Engineering, completed cum laude,
+        with the thesis <em>Enabling Users to Enforce Privacy</em>. The research
+        focused on privacy-by-design architecture, threat modeling, requirements
+        engineering and secure document-processing systems.
+      </p>
+
+      <p>
+        My recent work also includes a trust-separated backup architecture that
+        separates production, validation, storage and recovery domains. The
+        design focuses on independent validation before retention and avoiding
+        co-location of stored backup artifacts with decryption capability.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stack-title">
+    <h2 id="stack-title" class="section-title">Stack</h2>
+    <p class="text-zinc-800">
+      .NET · C# · React · ASP.NET · REST · SOAP · PostgreSQL ·
+      Oracle · SQL Server · Azure · Docker · CI/CD · SaaS · Security · Data
+      Protection · OAuth2 · OIDC · mTLS · Architecture · System integration
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="links-title">
+    <h2 id="links-title" class="section-title">Profiles</h2>
+    <p class="text-sm text-zinc-600">
+      <a href={githubUrl} target="_blank" rel="noreferrer">
+        github.com/janouwehand
+      </a>
+      <span class="mx-2 text-zinc-300">/</span>
+      <a href={linkedInUrl} target="_blank" rel="noreferrer">
+        linkedin.com/in/jlouwehand
+      </a>
+    </p>
+  </section>
+
+  <footer class="mt-16 pt-4 text-sm text-zinc-500" aria-labelledby="contact-title">
+    <h2 id="contact-title" class="section-title">Contact</h2>
+    <p class="mb-3 text-sm text-zinc-500">CV available on request.</p>
+    <p class="text-sm text-zinc-500">
+      <a href={`mailto:${email}`}>{email}</a>
+      <span class="mx-2 text-zinc-300">/</span>
+      <a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+      <span class="mx-2 text-zinc-300">/</span>
+      <a href={linkedInUrl} target="_blank" rel="noreferrer">LinkedIn</a>
+    </p>
+  </footer>
+</BaseLayout>

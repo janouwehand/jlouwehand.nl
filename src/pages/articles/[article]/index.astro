@@ -1,0 +1,51 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import MermaidRenderer from "@/components/MermaidRenderer.astro";
+import { getArticles, type Article } from "@/lib/articles";
+
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => ({
+    params: { article: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article.overview);
+---
+
+<BaseLayout
+  pageTitle={`${article.overview.data.title} — Jan Ouwehand`}
+  description={article.overview.data.summary}
+  canonicalPath={article.href}
+  headerVariant="articles"
+>
+  <article>
+    <header class="mb-10">
+      <p class="mb-3 text-sm text-zinc-500">
+        {article.overview.data.publishedAt.toLocaleDateString("en-GB")}
+      </p>
+      <h1 class="text-4xl font-semibold leading-tight text-zinc-950">
+        {article.overview.data.title}
+      </h1>
+      <p class="mt-5 text-xl leading-9 text-zinc-700">{article.overview.data.summary}</p>
+    </header>
+
+    <div class="article-prose mt-10">
+      <Content />
+
+      <h2>Steps</h2>
+      <ol>
+        {article.steps.map((step) => (
+          <li><a href={step.href}>{step.entry.data.title}</a></li>
+        ))}
+      </ol>
+    </div>
+    <MermaidRenderer />
+  </article>
+</BaseLayout>

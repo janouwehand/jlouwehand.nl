@@ -1,0 +1,41 @@
+<script>
+  const blocks = document.querySelectorAll<HTMLElement>(
+    '.article-prose pre[data-language="mermaid"]',
+  );
+
+  if (blocks.length > 0) {
+    try {
+      const { default: mermaid } = await import("mermaid");
+
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        theme: "neutral",
+      });
+
+      await Promise.all(
+        Array.from(blocks, async (block, index) => {
+          const source = block.textContent ?? "";
+
+          try {
+            const { svg, bindFunctions } = await mermaid.render(
+              `mermaid-diagram-${index}`,
+              source,
+            );
+            const diagram = document.createElement("div");
+            diagram.className = "mermaid-diagram";
+            diagram.setAttribute("role", "img");
+            diagram.setAttribute("aria-label", "Diagram");
+            diagram.innerHTML = svg;
+            block.replaceWith(diagram);
+            bindFunctions?.(diagram);
+          } catch (error) {
+            console.error("Unable to render Mermaid diagram", error);
+          }
+        }),
+      );
+    } catch (error) {
+      console.error("Unable to load Mermaid", error);
+    }
+  }
+</script>

@@ -1,0 +1,104 @@
+---
+import type { Article } from "@/lib/articles";
+
+interface Props {
+  articles: Article[];
+}
+
+const { articles } = Astro.props;
+---
+
+<section
+  class="article-carousel"
+  data-carousel
+  aria-label="Latest articles"
+  aria-roledescription="carousel"
+  tabindex="0"
+>
+    <div class="mb-6 flex items-end justify-between gap-6">
+      <h2 class="section-title mb-0">Latest articles</h2>
+      <a class="text-sm text-zinc-600" href="/articles/">View all articles</a>
+    </div>
+
+    {articles.length === 0 && <p>No articles published yet.</p>}
+
+    {articles.map((article, index) => (
+      <article
+        class="carousel-slide"
+        data-slide
+        hidden={index !== 0}
+        aria-hidden={index === 0 ? "false" : "true"}
+      >
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+          {article.overview.data.publishedAt.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })}
+        </p>
+
+        <div class="carousel-copy">
+          <h3 class="carousel-title">
+            <a href={article.href}>{article.overview.data.title}</a>
+          </h3>
+          <p class="max-w-3xl text-lg leading-8">{article.overview.data.summary}</p>
+        </div>
+
+      </article>
+    ))}
+
+    {articles.length > 1 && (
+      <div class="carousel-controls">
+        <button type="button" data-previous aria-label="Show previous article">Previous</button>
+        <p class="text-sm text-zinc-500" aria-live="polite">
+          <span data-position>1</span> / {articles.length}
+        </p>
+        <button type="button" data-next aria-label="Show next article">Next</button>
+      </div>
+    )}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach((carousel) => {
+    const slides = [...carousel.querySelectorAll<HTMLElement>("[data-slide]")];
+    if (slides.length === 0) return;
+    const position = carousel.querySelector<HTMLElement>("[data-position]");
+    let current = 0;
+    let pointerStart: number | undefined;
+
+    const show = (next: number) => {
+      current = (next + slides.length) % slides.length;
+      slides.forEach((slide, index) => {
+        slide.hidden = index !== current;
+        slide.setAttribute("aria-hidden", String(index !== current));
+      });
+      if (position) position.textContent = String(current + 1);
+    };
+
+    carousel.querySelector("[data-previous]")?.addEventListener("click", () => show(current - 1));
+    carousel.querySelector("[data-next]")?.addEventListener("click", () => show(current + 1));
+    carousel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        show(current - 1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        show(current + 1);
+      }
+    });
+    carousel.addEventListener("pointerdown", (event) => {
+      pointerStart = event.clientX;
+    });
+    carousel.addEventListener("pointercancel", () => {
+      pointerStart = undefined;
+    });
+    carousel.addEventListener("pointerup", (event) => {
+      if (pointerStart === undefined) return;
+      const distance = event.clientX - pointerStart;
+      pointerStart = undefined;
+      if (Math.abs(distance) < 50) return;
+      show(current + (distance < 0 ? 1 : -1));
+    });
+  });
+</script>

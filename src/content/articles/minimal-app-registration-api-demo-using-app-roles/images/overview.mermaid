@@ -1,0 +1,31 @@
+---
+config:
+  layout: elk
+---
+flowchart LR
+    Client["Books readerClient Application"]
+
+    subgraph ClientReg["Client App Registration"]
+        ClientId["Client ID"]
+        Secret["Client Secret"]
+        Permission["Bound Application Permissions:<br/><b>Books.Read</b>"]
+    end
+
+    subgraph ApiReg["API App Registration"]
+        ApiId["Application ID URI<br/>api://..."]
+        Role["Exposed App Roles:<br/>Books.Read<br/>Books.Write"]
+    end
+
+    Api["Books API<br/>Back-end Application"]
+
+    Client -->|"uses identity defined by"| ClientReg
+
+    Client -->|"1. Request access token<br/>using client_id + secret<br/>scope = api://.../.default"| ClientReg
+
+    ClientReg -->|"2. Access token issued for API<br/>aud = API<br/>appid/azp = Client<br/>roles = Books.Read"| Client
+
+    Permission -.->|"references / assignment to"| Role
+
+    Client -->|"3. Bearer access token"| Api
+
+    Api -.->|"identity / authorization model defined by"| ApiReg
